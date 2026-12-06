@@ -59,4 +59,46 @@ router.post('/appeals', requireLogin, async (req, res, next) => {
     }
 });
 
+// Lista mojih apela (svi statusi), s brojem odgovora
+router.get('/my-appeals', requireLogin, async (req, res, next) => {
+    try {
+        const [appeals] = await db.query(
+            `SELECT a.id, a.blood_type, a.city, a.hospital, a.urgency, a.deadline,
+              a.status, a.created_at, COUNT(r.id) AS response_count
+       FROM appeals a
+       LEFT JOIN responses r ON r.appeal_id = a.id
+       WHERE a.user_id = ?
+       GROUP BY a.id
+       ORDER BY a.created_at DESC`,
+            [req.session.user.id]
+        );
+        res.render('appeals/my', { appeals });
+    } catch (err) {
+        next(err);
+    }
+});
+
+// Zatvaranje apela (samo vlasnik, samo approved)
+router.post('/appeals/:id/close', requireLogin, async (req, res, next) => {
+    try {
+        const [result] = await db.query(
+            `UPDATE appeals SET status = 'closed'
+       WHERE id = ? AND user_id = ? AND status = 'approved'`,
+            [req.params.id, req.session.user.id]
+        );
+        if (result.affectedRows === 0) {
+            return res.status(403).render('error', { message: 'You cannot close this appeal.' });
+        }
+        res.redirect('/my-appeals');
+    } catch (err) {
+        next(err);
+    }
+});
+
+
+
+
+
+
+
 module.exports = router;
