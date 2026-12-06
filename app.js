@@ -34,7 +34,12 @@ app.use((req, res, next) => {
 
 app.get('/', (req, res) => res.render('home'));
 
+
+const appealRoutes = require('./routes/appeals');
+app.use('/', appealRoutes);
+
 // Ovdje će ići tvoje rute (apeli, admin...)
+
 
 // Ako nijedna ruta ne odgovara: stranica 404
 app.use((req, res) => {

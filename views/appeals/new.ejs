@@ -1,0 +1,57 @@
+<%- include('../partials/header') %>
+
+    <h1>Create an appeal</h1>
+
+    <% if (errors && errors.length) { %>
+        <div class="errors">
+            <ul>
+                <% errors.forEach(function(e) { %>
+                    <li>
+                        <%= e %>
+                    </li>
+                    <% }); %>
+            </ul>
+        </div>
+        <% } %>
+
+            <form method="POST" action="/appeals">
+                <label for="blood_type">Blood type</label>
+                <select name="blood_type" id="blood_type" required>
+                    <option value="">Choose...</option>
+                    <% ['A+','A-','B+','B-','AB+','AB-','O+','O-'].forEach(function(t) { %>
+                        <option value="<%= t %>" <%=form.blood_type===t ? 'selected' : '' %>><%= t %>
+                        </option>
+                        <% }); %>
+                </select>
+
+                <label for="city">City</label>
+                <input type="text" name="city" id="city" maxlength="100" value="<%= form.city || '' %>" required>
+
+                <label for="hospital">Hospital</label>
+                <input type="text" name="hospital" id="hospital" maxlength="150" value="<%= form.hospital || '' %>"
+                    required>
+
+                <label for="urgency">Urgency</label>
+                <select name="urgency" id="urgency" required>
+                    <% ['low','medium','high'].forEach(function(u) { %>
+                        <option value="<%= u %>" <%=(form.urgency || 'medium' )===u ? 'selected' : '' %>><%= u %>
+                        </option>
+                        <% }); %>
+                </select>
+
+                <label for="deadline">Deadline</label>
+                <input type="date" name="deadline" id="deadline" value="<%= form.deadline || '' %>" required>
+
+                <label for="description">Description (optional, max 500 characters)</label>
+                <textarea name="description" id="description" rows="4"
+                    maxlength="500"><%= form.description || '' %></textarea>
+
+                <label for="phone">Contact phone</label>
+                <input type="text" name="phone" id="phone" maxlength="20" value="<%= form.phone || '' %>" required>
+                <small>The phone number is shown only to donors who respond to your appeal, to you, and to
+                    admins.</small>
+
+                <p><button type="submit" class="btn">Submit for approval</button></p>
+            </form>
+
+            <%- include('../partials/footer') %>
