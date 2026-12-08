@@ -7,10 +7,7 @@ const router = express.Router();
 const VALID_BLOOD_TYPES = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
 const VALID_URGENCY = ['low', 'medium', 'high'];
 
-// Prikaz prazne forme
-router.get('/appeals/new', requireLogin, (req, res) => {
-    res.render('appeals/new', { errors: [], form: {} });
-});
+
 
 // Prijem forme: validacija + upis u bazu
 router.post('/appeals', requireLogin, async (req, res, next) => {
@@ -35,7 +32,7 @@ router.post('/appeals', requireLogin, async (req, res, next) => {
         if ((description || '').length > 500) errors.push('Description must be at most 500 characters.');
 
         if (errors.length > 0) {
-            return res.status(400).render('appeals/new', { errors, form: req.body });
+            return res.status(400).json({ errors });
         }
 
         await db.query(
@@ -53,7 +50,7 @@ router.post('/appeals', requireLogin, async (req, res, next) => {
             ]
         );
 
-        res.redirect('/my-appeals');
+        res.status(201).json({ message: 'Appeal submitted for approval.' });
     } catch (err) {
         next(err);
     }
@@ -72,7 +69,7 @@ router.get('/my-appeals', requireLogin, async (req, res, next) => {
        ORDER BY a.created_at DESC`,
             [req.session.user.id]
         );
-        res.render('appeals/my', { appeals });
+        res.json(appeals);
     } catch (err) {
         next(err);
     }
@@ -87,9 +84,9 @@ router.post('/appeals/:id/close', requireLogin, async (req, res, next) => {
             [req.params.id, req.session.user.id]
         );
         if (result.affectedRows === 0) {
-            return res.status(403).render('error', { message: 'You cannot close this appeal.' });
+            return res.status(403).json({ error: 'You cannot close this appeal.' });
         }
-        res.redirect('/my-appeals');
+        res.json({ message: 'Appeal closed.' });
     } catch (err) {
         next(err);
     }

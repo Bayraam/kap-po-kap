@@ -1,0 +1,36 @@
+require('dotenv').config();
+const express = require('express');
+const session = require('express-session');
+const cors = require('cors');
+
+const app = express();
+
+app.use(cors({ origin: 'http://localhost:5173', credentials: true }));
+app.use(express.json());
+
+app.use(session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+}));
+
+// PRIVREMENO: lazni korisnik dok kolega ne napravi login. OBRISATI pri spajanju.
+app.use((req, res, next) => {
+    if (!req.session.user) req.session.user = { id: 1, role: 'admin' };
+    next();
+});
+
+const appealRoutes = require('./routes/appeals');
+app.use('/api', appealRoutes);
+
+app.use((req, res) => {
+    res.status(404).json({ error: 'Not found.' });
+});
+
+app.use((err, req, res, next) => {
+    console.error(err);
+    res.status(500).json({ error: 'Something went wrong.' });
+});
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
