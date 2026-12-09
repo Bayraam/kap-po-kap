@@ -1,7 +1,20 @@
+import { Routes, Route } from 'react-router-dom'
+import Header from './components/Header'
+import Footer from './components/Footer'
+import HomePage from './pages/HomePage'
+import AppealsPage from './pages/AppealsPage'
+
 function App() {
   return (
-    <div className="min-h-screen bg-red-700 p-8">
-      <h1 className="text-4xl font-bold text-white">Kap po kap</h1>
+    <div className="flex min-h-screen flex-col bg-gray-100">
+      <Header />
+      <main className="mx-auto w-full max-w-4xl flex-1 p-6">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/appeals" element={<AppealsPage />} />
+        </Routes>
+      </main>
+      <Footer />
     </div>
   )
 }
