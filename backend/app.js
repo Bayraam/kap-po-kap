@@ -23,6 +23,9 @@ app.use((req, res, next) => {
 const appealRoutes = require('./routes/appeals');
 app.use('/api', appealRoutes);
 
+const adminRoutes = require('./routes/admin');
+app.use('/api', adminRoutes);
+
 app.use((req, res) => {
     res.status(404).json({ error: 'Not found.' });
 });
