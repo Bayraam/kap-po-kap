@@ -4,6 +4,7 @@ import Footer from './components/Footer'
 import HomePage from './pages/HomePage'
 import AppealsPage from './pages/AppealsPage'
 import MyAppealsPage from './pages/MyAppealsPage'
+import CreateAppealPage from './pages/CreateAppealPage'
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/appeals" element={<AppealsPage />} />
           <Route path="/my-appeals" element={<MyAppealsPage />} />
+          <Route path="/appeals/new" element={<CreateAppealPage />} />
         </Routes>
       </main>
       <Footer />
