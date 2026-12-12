@@ -1,0 +1,101 @@
+const express = require('express');
+const db = require('../db');
+const { requireLogin } = require('../middleware/auth');
+
+const router = express.Router();
+
+const VALID_BLOOD_TYPES = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
+const VALID_URGENCY = ['low', 'medium', 'high'];
+
+
+
+// Prijem forme: validacija + upis u bazu
+router.post('/appeals', requireLogin, async (req, res, next) => {
+    try {
+        const { blood_type, city, hospital, urgency, deadline, description, phone } = req.body;
+        const errors = [];
+
+        if (!VALID_BLOOD_TYPES.includes(blood_type)) errors.push('Please choose a valid blood type.');
+        if (!city || !city.trim()) errors.push('City is required.');
+        if (!hospital || !hospital.trim()) errors.push('Hospital is required.');
+        if (!VALID_URGENCY.includes(urgency)) errors.push('Please choose a valid urgency.');
+
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        if (!deadline || isNaN(new Date(deadline)) || new Date(deadline) < today) {
+            errors.push('Deadline must be today or a future date.');
+        }
+
+        if (!/^[0-9 +\-]{6,20}$/.test(phone || '')) {
+            errors.push('Phone must contain only digits, spaces, + or - (6 to 20 characters).');
+        }
+        if ((description || '').length > 500) errors.push('Description must be at most 500 characters.');
+
+        if (errors.length > 0) {
+            return res.status(400).json({ errors });
+        }
+
+        await db.query(
+            `INSERT INTO appeals (user_id, blood_type, city, hospital, urgency, deadline, description, phone, status)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending')`,
+            [
+                req.session.user.id,
+                blood_type,
+                city.trim(),
+                hospital.trim(),
+                urgency,
+                deadline,
+                (description || '').trim() || null,
+                phone.trim(),
+            ]
+        );
+
+        res.status(201).json({ message: 'Appeal submitted for approval.' });
+    } catch (err) {
+        next(err);
+    }
+});
+
+// Lista mojih apela (svi statusi), s brojem odgovora
+router.get('/my-appeals', requireLogin, async (req, res, next) => {
+    try {
+        const [appeals] = await db.query(
+            `SELECT a.id, a.blood_type, a.city, a.hospital, a.urgency, a.deadline,
+              a.status, a.created_at, COUNT(r.id) AS response_count
+       FROM appeals a
+       LEFT JOIN responses r ON r.appeal_id = a.id
+       WHERE a.user_id = ?
+       GROUP BY a.id
+       ORDER BY a.created_at DESC`,
+            [req.session.user.id]
+        );
+        res.json(appeals);
+    } catch (err) {
+        next(err);
+    }
+});
+
+// Zatvaranje apela (samo vlasnik, samo approved)
+router.post('/appeals/:id/close', requireLogin, async (req, res, next) => {
+    try {
+        const [result] = await db.query(
+            `UPDATE appeals SET status = 'closed'
+       WHERE id = ? AND user_id = ? AND status = 'approved'`,
+            [req.params.id, req.session.user.id]
+        );
+        if (result.affectedRows === 0) {
+            return res.status(403).json({ error: 'You cannot close this appeal.' });
+        }
+        res.json({ message: 'Appeal closed.' });
+    } catch (err) {
+        next(err);
+    }
+});
+
+
+
+
+
+
+
+module.exports = router;
