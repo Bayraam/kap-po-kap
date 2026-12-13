@@ -94,7 +94,30 @@ router.post('/appeals/:id/close', requireLogin, async (req, res, next) => {
 
 
 
+router.get('/appeals', async (req, res, next) => {
+    try {
+        const { blood_type, city } = req.query;
+        let sql = `SELECT id, blood_type, city, hospital, urgency, deadline, description, created_at
+                   FROM appeals
+                   WHERE status = 'approved' AND deadline >= CURDATE()`;
+        const params = [];
 
+        if (blood_type) {
+            sql += ' AND blood_type = ?';
+            params.push(blood_type);
+        }
+        if (city) {
+            sql += ' AND city LIKE ?';
+            params.push(`%${city}%`);
+        }
+        sql += ` ORDER BY FIELD(urgency, 'high', 'medium', 'low'), deadline ASC`;
+
+        const [appeals] = await db.query(sql, params);
+        res.json(appeals);
+    } catch (err) {
+        next(err);
+    }
+});
 
 
 
