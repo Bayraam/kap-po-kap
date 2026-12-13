@@ -6,6 +6,9 @@ import AppealsPage from './pages/AppealsPage'
 import MyAppealsPage from './pages/MyAppealsPage'
 import CreateAppealPage from './pages/CreateAppealPage'
 import AdminPage from './pages/AdminPage'
+import AppealDetailsPage from './pages/AppealDetailsPage'
+
+
 
 function App() {
   return (
@@ -18,6 +21,7 @@ function App() {
           <Route path="/my-appeals" element={<MyAppealsPage />} />
           <Route path="/appeals/new" element={<CreateAppealPage />} />
           <Route path="/admin" element={<AdminPage />} />
+          <Route path="/appeals/:id" element={<AppealDetailsPage />} />
         </Routes>
       </main>
       <Footer />

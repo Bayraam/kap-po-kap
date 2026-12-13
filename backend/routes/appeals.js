@@ -119,6 +119,49 @@ router.get('/appeals', async (req, res, next) => {
     }
 });
 
+router.get('/appeals/:id', async (req, res, next) => {
+    try {
+        const [rows] = await db.query(
+            `SELECT id, user_id, blood_type, city, hospital, urgency, deadline,
+                    description, status, created_at
+             FROM appeals
+             WHERE id = ?`,
+            [req.params.id]
+        );
+        if (rows.length === 0) {
+            return res.status(404).json({ error: 'Appeal not found.' });
+        }
+        const appeal = rows[0];
 
+        const user = req.session.user;
+        const isOwner = user && appeal.user_id === user.id;
+        const isAdmin = user && user.role === 'admin';
+
+        if (appeal.status !== 'approved' && !isOwner && !isAdmin) {
+            return res.status(404).json({ error: 'Appeal not found.' });
+        }
+
+        let hasResponded = false;
+        if (user) {
+            const [responses] = await db.query(
+                'SELECT id FROM responses WHERE appeal_id = ? AND donor_id = ?',
+                [appeal.id, user.id]
+            );
+            hasResponded = responses.length > 0;
+        }
+
+        if (isOwner || isAdmin || hasResponded) {
+            const [phoneRows] = await db.query(
+                'SELECT phone FROM appeals WHERE id = ?',
+                [appeal.id]
+            );
+            appeal.phone = phoneRows[0].phone;
+        }
+
+        res.json({ ...appeal, hasResponded, isOwner: Boolean(isOwner) });
+    } catch (err) {
+        next(err);
+    }
+});
 
 module.exports = router;

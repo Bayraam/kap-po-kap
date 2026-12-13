@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react'
 import type { PublicAppeal } from '../types/publicAppeal'
+import { Link } from 'react-router-dom'
+
+
 
 const BLOOD_TYPES = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-']
 
@@ -84,6 +87,9 @@ function AppealsPage() {
                         <p>Urgency: {appeal.urgency}</p>
                         <p>Deadline: {new Date(appeal.deadline).toLocaleDateString('en-GB')}</p>
                         {appeal.description && <p>{appeal.description}</p>}
+                        <Link to={`/appeals/${appeal.id}`} className="mt-2 inline-block text-red-700 underline">
+                            View details
+                        </Link>
                     </div>
                 ))}
             </div>
@@ -91,4 +97,7 @@ function AppealsPage() {
     )
 }
 
+
+
 export default AppealsPage
+
