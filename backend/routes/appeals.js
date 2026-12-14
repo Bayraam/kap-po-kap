@@ -211,4 +211,35 @@ router.post('/appeals/:id/respond', requireLogin, async (req, res, next) => {
 });
 
 
+
+router.get('/appeals/:id/responses', requireLogin, async (req, res, next) => {
+    try {
+        const user = req.session.user;
+
+        const [appeals] = await db.query(
+            'SELECT user_id FROM appeals WHERE id = ?',
+            [req.params.id]
+        );
+        if (appeals.length === 0) {
+            return res.status(404).json({ error: 'Appeal not found.' });
+        }
+        if (appeals[0].user_id !== user.id && user.role !== 'admin') {
+            return res.status(403).json({ error: 'Access denied.' });
+        }
+
+        const [responses] = await db.query(
+            `SELECT u.full_name, dp.blood_type, dp.city, r.created_at
+             FROM responses r
+             JOIN users u ON u.id = r.donor_id
+             JOIN donor_profiles dp ON dp.user_id = r.donor_id
+             WHERE r.appeal_id = ?
+             ORDER BY r.created_at ASC`,
+            [req.params.id]
+        );
+        res.json(responses);
+    } catch (err) {
+        next(err);
+    }
+});
+
 module.exports = router;

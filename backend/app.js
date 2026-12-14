@@ -14,17 +14,15 @@ app.use(session({
     saveUninitialized: false,
 }));
 
-// PRIVREMENO: lazni korisnik dok kolega ne napravi login. OBRISATI pri spajanju.
-app.use((req, res, next) => {
-    if (!req.session.user) req.session.user = { id: 1, role: 'admin' };
-    next();
-});
+
 
 const appealRoutes = require('./routes/appeals');
 app.use('/api', appealRoutes);
 
 const adminRoutes = require('./routes/admin');
 app.use('/api', adminRoutes);
+const authRoutes = require('./routes/auth');
+app.use('/api', authRoutes);
 
 app.use((req, res) => {
     res.status(404).json({ error: 'Not found.' });

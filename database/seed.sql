@@ -3,13 +3,13 @@
 
 SET NAMES utf8mb4;
 
--- Users (all test accounts; password_hash is a placeholder until real login exists)
+-- Users (all test accounts use the password: test1234)
 INSERT INTO users (id, full_name, email, password_hash, role) VALUES
-(1, 'Admin User',   'admin@kappokap.ba',  'placeholder_hash', 'admin'),
-(2, 'Amar Hodzic',  'amar@example.com',   'placeholder_hash', 'user'),
-(3, 'Lejla Kovac',  'lejla@example.com',  'placeholder_hash', 'user'),
-(4, 'Emir Begic',   'emir@example.com',   'placeholder_hash', 'user'),
-(5, 'Sara Mujic',   'sara@example.com',   'placeholder_hash', 'user');
+(1, 'Admin User',   'admin@kappokap.ba',  '$2b$10$SA38xa4sSQ01s4bjg/PHi.fstIJxcOofC5PYJkVtTyDw3NiMI3P2u', 'admin'),
+(2, 'Amar Hodzic',  'amar@example.com',   '$2b$10$SA38xa4sSQ01s4bjg/PHi.fstIJxcOofC5PYJkVtTyDw3NiMI3P2u', 'user'),
+(3, 'Lejla Kovac',  'lejla@example.com',  '$2b$10$SA38xa4sSQ01s4bjg/PHi.fstIJxcOofC5PYJkVtTyDw3NiMI3P2u', 'user'),
+(4, 'Emir Begic',   'emir@example.com',   '$2b$10$SA38xa4sSQ01s4bjg/PHi.fstIJxcOofC5PYJkVtTyDw3NiMI3P2u', 'user'),
+(5, 'Sara Mujic',   'sara@example.com',   '$2b$10$SA38xa4sSQ01s4bjg/PHi.fstIJxcOofC5PYJkVtTyDw3NiMI3P2u', 'user');
 
 -- Donor profiles (users 2, 3, 4 are donors)
 INSERT INTO donor_profiles (user_id, blood_type, city, last_donation_date) VALUES
