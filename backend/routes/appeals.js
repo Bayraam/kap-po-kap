@@ -6,7 +6,7 @@ const router = express.Router();
 
 const VALID_BLOOD_TYPES = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
 const VALID_URGENCY = ['low', 'medium', 'high'];
-
+const { canDonate } = require('../shared/canDonate');
 
 
 // Prijem forme: validacija + upis u bazu
@@ -163,5 +163,52 @@ router.get('/appeals/:id', async (req, res, next) => {
         next(err);
     }
 });
+
+
+router.post('/appeals/:id/respond', requireLogin, async (req, res, next) => {
+    try {
+        const userId = req.session.user.id;
+
+        const [appeals] = await db.query(
+            `SELECT id, user_id FROM appeals WHERE id = ? AND status = 'approved'`,
+            [req.params.id]
+        );
+        if (appeals.length === 0) {
+            return res.status(404).json({ error: 'Appeal not found.' });
+        }
+        if (appeals[0].user_id === userId) {
+            return res.status(403).json({ error: 'You cannot respond to your own appeal.' });
+        }
+
+        const [profiles] = await db.query(
+            'SELECT last_donation_date FROM donor_profiles WHERE user_id = ?',
+            [userId]
+        );
+        if (profiles.length === 0) {
+            return res.status(400).json({ error: 'Please create your donor profile first.' });
+        }
+
+        const { allowed, remainingDays } = canDonate(profiles[0].last_donation_date);
+        if (!allowed) {
+            return res.status(403).json({
+                error: `You can donate again in ${remainingDays} days.`,
+                remainingDays,
+            });
+        }
+
+        const [result] = await db.query(
+            'INSERT IGNORE INTO responses (appeal_id, donor_id) VALUES (?, ?)',
+            [appeals[0].id, userId]
+        );
+        if (result.affectedRows === 0) {
+            return res.status(409).json({ error: 'You have already responded to this appeal.' });
+        }
+
+        res.status(201).json({ message: 'Thank you! The contact phone is now visible.' });
+    } catch (err) {
+        next(err);
+    }
+});
+
 
 module.exports = router;

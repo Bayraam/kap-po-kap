@@ -6,24 +6,46 @@ function AppealDetailsPage() {
     const { id } = useParams()
     const [appeal, setAppeal] = useState<AppealDetails | null>(null)
     const [error, setError] = useState('')
+    const [message, setMessage] = useState('')
+
+    async function loadAppeal() {
+        try {
+            const response = await fetch(`http://localhost:3000/api/appeals/${id}`, {
+                credentials: 'include',
+            })
+            const data = await response.json()
+            if (!response.ok) {
+                throw new Error(data.error || 'Could not load appeal.')
+            }
+            setAppeal(data)
+        } catch (err) {
+            setError(err instanceof Error ? err.message : 'Something went wrong.')
+        }
+    }
 
     useEffect(() => {
-        async function loadAppeal() {
-            try {
-                const response = await fetch(`http://localhost:3000/api/appeals/${id}`, {
-                    credentials: 'include',
-                })
-                const data = await response.json()
-                if (!response.ok) {
-                    throw new Error(data.error || 'Could not load appeal.')
-                }
-                setAppeal(data)
-            } catch (err) {
-                setError(err instanceof Error ? err.message : 'Something went wrong.')
-            }
-        }
         loadAppeal()
     }, [id])
+
+    async function respond() {
+        setMessage('')
+        setError('')
+        try {
+            const response = await fetch(`http://localhost:3000/api/appeals/${id}/respond`, {
+                method: 'POST',
+                credentials: 'include',
+            })
+            const data = await response.json()
+            if (!response.ok) {
+                setMessage(data.error || 'Could not send your response.')
+                return
+            }
+            setMessage(data.message)
+            await loadAppeal()
+        } catch {
+            setMessage('Could not reach the server.')
+        }
+    }
 
     if (error) return <p className="text-red-700">{error}</p>
     if (!appeal) return <p>Loading...</p>
@@ -46,6 +68,17 @@ function AppealDetailsPage() {
                 <p className="mt-4 rounded bg-gray-100 p-3 text-gray-700">
                     The contact phone is shown after you respond to this appeal.
                 </p>
+            )}
+
+            {message && <p className="mt-4 rounded bg-yellow-100 p-3 text-yellow-900">{message}</p>}
+
+            {!appeal.isOwner && !appeal.hasResponded && appeal.status === 'approved' && (
+                <button
+                    onClick={respond}
+                    className="mt-4 rounded bg-red-700 px-4 py-2 font-semibold text-white hover:bg-red-800"
+                >
+                    I can donate
+                </button>
             )}
         </div>
     )
