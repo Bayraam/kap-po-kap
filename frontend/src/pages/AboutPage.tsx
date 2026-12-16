@@ -16,7 +16,7 @@ function AboutPage() {
                     'Kap po kap je razvijen kao samostalan full-stack projekat studenta softverskog inženjeringa, s ciljem da se napravi praktičan i pouzdan sistem koji rješava stvarnu potrebu u zajednici, a ne samo školski rad.',
                 ideaTitle: 'Kako je nastala ideja',
                 ideaText:
-                    'Ideja je proizašla iz situacija u kojima hitni pozivi za darivanje krvi kruže kroz brojne poruke i objave na društvenim mrežama — često bez jasne informacije da li je apel još aktivan, ko već može pomoći i kako na siguran način stupiti u kontakt.',
+                    'Ideja je proizašla iz situacija u kojima hitni pozivi za darivanje krvi kruže kroz brojne poruke i objave na društvenim mrežama često bez jasne informacije da li je apel još aktivan, ko već može pomoći i kako na siguran način stupiti u kontakt.',
                 whyTitle: 'Zašto je platforma napravljena',
                 whyText:
                     'Cilj je bio objediniti apele, akcije darivanja i profile darivalaca na jednom mjestu, uz jasna pravila koja čuvaju zdravlje i privatnost: praćenje 90-dnevnog razmaka između darivanja, administrativnu provjeru objava i prikaz broja telefona tek kada se podobni darivalac odazove.',
