@@ -70,7 +70,7 @@ function Header() {
             ref={headerRef}
             className="flex flex-wrap items-center justify-between gap-4 bg-red-700 px-6 py-3.5 text-white shadow-sm md:grid md:grid-cols-3"
         >
-            {/* Lijevo: Naziv brenda */}
+            {/* Left: Brand name */}
             <div className="md:justify-self-start">
                 <Link
                     to="/"
@@ -84,7 +84,7 @@ function Header() {
                 </Link>
             </div>
 
-            {/* Sredina: Home, About, Blood hub */}
+            {/* Center: Home, About, Blood hub */}
             <nav className="flex items-center gap-5 text-sm font-medium md:justify-self-center">
                 <Link
                     to="/"
@@ -195,7 +195,7 @@ function Header() {
                 )}
             </nav>
 
-            {/* Desno: Korisnik i jezik */}
+            {/* Right: User menu and language switcher */}
             <div className="flex flex-wrap items-center gap-3 text-sm font-medium md:justify-self-end">
                 {user ? (
                     <div className="relative">

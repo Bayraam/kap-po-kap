@@ -131,7 +131,7 @@ function HomePage() {
                 const data: HomeAppeal[] = await res.json()
                 setAppeals(data.slice(0, 3))
             } catch {
-                // Tiha obrada ako backend trenutno nije pokrenut
+                // Silently ignore if the backend is not running
             } finally {
                 setLoadingAppeals(false)
             }
@@ -198,7 +198,7 @@ function HomePage() {
 
     return (
         <div className="mx-auto max-w-6xl space-y-8">
-            {/* Hero sekcija */}
+            {/* Hero section */}
             <section className="rounded-2xl border border-gray-200 bg-white p-7 shadow-sm sm:p-8">
                 <span className="inline-block rounded-md bg-red-100 px-2.5 py-1 text-xs font-bold tracking-wider text-red-800">
                     {copy.badge}
@@ -235,7 +235,7 @@ function HomePage() {
                 </div>
             </section>
 
-            {/* Kako funkcioniše u 3 koraka */}
+            {/* How it works in 3 steps */}
             <section className="rounded-2xl border border-gray-200 bg-white px-6 py-4 shadow-sm">
                 <p className="text-xs font-bold uppercase tracking-wider text-gray-500">
                     {copy.howTitle}
@@ -286,8 +286,8 @@ function HomePage() {
                                         <div className="flex items-center justify-between gap-2">
                                             <span
                                                 className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${isUrgent
-                                                        ? 'bg-red-100 text-red-800'
-                                                        : 'bg-gray-100 text-gray-700'
+                                                    ? 'bg-red-100 text-red-800'
+                                                    : 'bg-gray-100 text-gray-700'
                                                     }`}
                                             >
                                                 {isUrgent ? copy.urgent : copy.active}
@@ -327,7 +327,7 @@ function HomePage() {
                 )}
             </section>
 
-            {/* Kompaktni članci u novom prozoru */}
+            {/* Compact articles opening in a new tab */}
             <section className="space-y-3">
                 <h2 className="text-lg font-bold text-gray-900">{copy.articlesTitle}</h2>
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-3">

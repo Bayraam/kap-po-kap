@@ -35,8 +35,8 @@ function DonorProfilePage() {
                     setProfile(data)
                     setBloodType(data.blood_type)
                     setCity(data.city)
-                    // MySQL DATE ponekad vrati ISO timestamp (npr. 2026-10-01T00:00:00.000Z),
-                    // a HTML <input type="date"> traži tačno format YYYY-MM-DD:
+                    // MySQL DATE values can arrive as an ISO timestamp (e.g. 2026-10-01T00:00:00.000Z),
+                    // while HTML <input type="date"> expects YYYY-MM-DD:
                     setLastDonationDate(
                         data.last_donation_date ? data.last_donation_date.slice(0, 10) : ''
                     )
@@ -92,12 +92,12 @@ function DonorProfilePage() {
         <div className="mx-auto max-w-lg space-y-6">
             <h1 className="text-3xl font-bold text-gray-800">Donor Profile</h1>
 
-            {/* Karton sa statusom podobnosti za doniranje (Figure 7 & Figure 8) */}
+            {/* Donation eligibility status card */}
             {profile && (
                 <div
                     className={`rounded-lg border p-4 ${profile.allowed
-                            ? 'border-green-300 bg-green-50 text-green-900'
-                            : 'border-amber-300 bg-amber-50 text-amber-900'
+                        ? 'border-green-300 bg-green-50 text-green-900'
+                        : 'border-amber-300 bg-amber-50 text-amber-900'
                         }`}
                 >
                     <p className="font-semibold">

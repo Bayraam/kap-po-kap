@@ -1,15 +1,14 @@
 const express = require('express');
 const db = require('../db');
 const { requireLogin } = require('../middleware/auth');
+const { canDonate } = require('../shared/canDonate');
 
 const router = express.Router();
 
 const VALID_BLOOD_TYPES = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
 const VALID_URGENCY = ['low', 'medium', 'high'];
-const { canDonate } = require('../shared/canDonate');
 
-
-// Prijem forme: validacija + upis u bazu
+// Submit a new appeal: validation + database insert
 router.post('/appeals', requireLogin, async (req, res, next) => {
     try {
         const { blood_type, city, hospital, urgency, deadline, description, phone } = req.body;
@@ -37,7 +36,7 @@ router.post('/appeals', requireLogin, async (req, res, next) => {
 
         await db.query(
             `INSERT INTO appeals (user_id, blood_type, city, hospital, urgency, deadline, description, phone, status)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending')`,
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending')`,
             [
                 req.session.user.id,
                 blood_type,
@@ -56,17 +55,17 @@ router.post('/appeals', requireLogin, async (req, res, next) => {
     }
 });
 
-// Lista mojih apela (svi statusi), s brojem odgovora
+// List of current user's appeals (all statuses) with response count
 router.get('/my-appeals', requireLogin, async (req, res, next) => {
     try {
         const [appeals] = await db.query(
             `SELECT a.id, a.blood_type, a.city, a.hospital, a.urgency, a.deadline,
-              a.status, a.created_at, COUNT(r.id) AS response_count
-       FROM appeals a
-       LEFT JOIN responses r ON r.appeal_id = a.id
-       WHERE a.user_id = ?
-       GROUP BY a.id
-       ORDER BY a.created_at DESC`,
+                    a.status, a.created_at, COUNT(r.id) AS response_count
+             FROM appeals a
+             LEFT JOIN responses r ON r.appeal_id = a.id
+             WHERE a.user_id = ?
+             GROUP BY a.id
+             ORDER BY a.created_at DESC`,
             [req.session.user.id]
         );
         res.json(appeals);
@@ -75,12 +74,12 @@ router.get('/my-appeals', requireLogin, async (req, res, next) => {
     }
 });
 
-// Zatvaranje apela (samo vlasnik, samo approved)
+// Close an appeal (owner only, approved appeals only)
 router.post('/appeals/:id/close', requireLogin, async (req, res, next) => {
     try {
         const [result] = await db.query(
             `UPDATE appeals SET status = 'closed'
-       WHERE id = ? AND user_id = ? AND status = 'approved'`,
+             WHERE id = ? AND user_id = ? AND status = 'approved'`,
             [req.params.id, req.session.user.id]
         );
         if (result.affectedRows === 0) {
@@ -92,8 +91,7 @@ router.post('/appeals/:id/close', requireLogin, async (req, res, next) => {
     }
 });
 
-
-
+// Public list of active approved appeals with optional blood type and city filters
 router.get('/appeals', async (req, res, next) => {
     try {
         const { blood_type, city } = req.query;
@@ -119,6 +117,7 @@ router.get('/appeals', async (req, res, next) => {
     }
 });
 
+// Appeal details (phone is exposed only to owner, admin, or responded donor)
 router.get('/appeals/:id', async (req, res, next) => {
     try {
         const [rows] = await db.query(
@@ -164,7 +163,7 @@ router.get('/appeals/:id', async (req, res, next) => {
     }
 });
 
-
+// Donor response to an approved appeal (enforces donor profile and 90-day eligibility)
 router.post('/appeals/:id/respond', requireLogin, async (req, res, next) => {
     try {
         const userId = req.session.user.id;
@@ -210,8 +209,7 @@ router.post('/appeals/:id/respond', requireLogin, async (req, res, next) => {
     }
 });
 
-
-
+// List of donors who responded to an appeal (owner or admin only)
 router.get('/appeals/:id/responses', requireLogin, async (req, res, next) => {
     try {
         const user = req.session.user;

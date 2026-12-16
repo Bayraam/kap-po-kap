@@ -7,7 +7,7 @@ const router = express.Router();
 
 const VALID_BLOOD_TYPES = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
 
-// Čitanje profila darivaoca + izračun prava na doniranje
+// Fetch donor profile and calculate donation eligibility
 router.get('/donor-profile', requireLogin, async (req, res, next) => {
     try {
         const [rows] = await db.query(
@@ -24,14 +24,14 @@ router.get('/donor-profile', requireLogin, async (req, res, next) => {
 
         res.json({
             ...profile,
-            ...eligibility, // dodaje allowed (boolean) i remainingDays (number)
+            ...eligibility, // adds allowed (boolean) and remainingDays (number)
         });
     } catch (err) {
         next(err);
     }
 });
 
-// Kreiranje ili ažuriranje profila darivaoca (UPSERT)
+// Create or update donor profile (UPSERT)
 router.put('/donor-profile', requireLogin, async (req, res, next) => {
     try {
         const { blood_type, city, last_donation_date } = req.body;
@@ -90,7 +90,7 @@ router.put('/donor-profile', requireLogin, async (req, res, next) => {
     }
 });
 
-
+// Fetch approved active appeals matching the donor's blood type and city
 router.get('/appeals-for-me', requireLogin, async (req, res, next) => {
     try {
         const userId = req.session.user.id;

@@ -89,7 +89,7 @@ function DrivesPage() {
                 )}
             </div>
 
-            {/* Filter po gradu */}
+            {/* City filter */}
             <form onSubmit={handleFilterSubmit} className="flex gap-2 rounded-lg bg-white p-4 shadow">
                 <input
                     type="text"

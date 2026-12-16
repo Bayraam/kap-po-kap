@@ -76,7 +76,7 @@ function AboutPage() {
     return (
         <div className="mx-auto max-w-3xl space-y-6">
             <section className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
-                {/* Zaglavlje */}
+                {/* Header */}
                 <div className="border-b border-gray-100 bg-gray-50/70 px-8 py-6">
                     <p className="text-xs font-semibold uppercase tracking-wider text-red-700">
                         {copy.eyebrow}
@@ -89,7 +89,7 @@ function AboutPage() {
                     </p>
                 </div>
 
-                {/* Narativne sekcije */}
+                {/* Narrative sections */}
                 <div className="space-y-6 px-8 py-7">
                     <div>
                         <h2 className="text-base font-bold text-gray-900">{copy.whoTitle}</h2>
@@ -106,7 +106,7 @@ function AboutPage() {
                         <p className="mt-1.5 text-sm leading-relaxed text-gray-700">{copy.whyText}</p>
                     </div>
 
-                    {/* Tri ključne tačke */}
+                    {/* Three key points */}
                     <div className="grid grid-cols-1 gap-3 border-t border-gray-100 pt-5 sm:grid-cols-3">
                         {copy.highlights.map((item) => (
                             <div
@@ -123,7 +123,7 @@ function AboutPage() {
                         ))}
                     </div>
 
-                    {/* Napomena i dugmad */}
+                    {/* Note and buttons */}
                     <p className="border-t border-gray-100 pt-4 text-xs leading-relaxed text-gray-500">
                         {copy.disclaimer}
                     </p>

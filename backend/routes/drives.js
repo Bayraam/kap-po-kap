@@ -4,7 +4,7 @@ const { requireAdmin } = require('../middleware/auth');
 
 const router = express.Router();
 
-// Javna lista nadolazećih akcija darivanja krvi (s opcionalnim filterom po gradu)
+// Public list of upcoming blood drives (with optional city filter)
 router.get('/drives', async (req, res, next) => {
     try {
         const { city } = req.query;
@@ -31,7 +31,7 @@ router.get('/drives', async (req, res, next) => {
     }
 });
 
-// Detalji jedne akcije darivanja krvi
+// Single blood drive details
 router.get('/drives/:id', async (req, res, next) => {
     try {
         const [rows] = await db.query(
@@ -53,7 +53,7 @@ router.get('/drives/:id', async (req, res, next) => {
     }
 });
 
-// Kreiranje nove akcije darivanja krvi (samo prijavljeni korisnici)
+// Create a new blood drive (admin only)
 router.post('/drives', requireAdmin, async (req, res, next) => {
     try {
         const { title, city, location, drive_date, description } = req.body;
@@ -98,7 +98,5 @@ router.post('/drives', requireAdmin, async (req, res, next) => {
         next(err);
     }
 });
-
-
 
 module.exports = router;

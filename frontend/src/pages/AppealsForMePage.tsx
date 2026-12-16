@@ -76,12 +76,12 @@ function AppealsForMePage() {
                 </p>
             </div>
 
-            {/* Podsjetnik za doniranje */}
+            {/* Donation reminder */}
             {data.eligibility && (
                 <div
                     className={`rounded-lg border p-4 ${data.eligibility.allowed
-                            ? 'border-green-300 bg-green-50 text-green-900'
-                            : 'border-amber-300 bg-amber-50 text-amber-900'
+                        ? 'border-green-300 bg-green-50 text-green-900'
+                        : 'border-amber-300 bg-amber-50 text-amber-900'
                         }`}
                 >
                     {data.eligibility.allowed ? (
