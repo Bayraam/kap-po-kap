@@ -6,7 +6,7 @@
 [![Languages](https://img.shields.io/badge/UI%20Language-EN%20%7C%20BS-111827?style=flat-square)](#key-features)
 [![Status](https://img.shields.io/badge/Status-Ready%20for%20Testing%20%26%20Review-047857?style=flat-square)](#project-status)
 
-> **Kap po kap** is a full-stack web platform built to make blood requests and voluntary donations faster, clearer, and safer—without scattering life-critical appeals across chats and social feeds.
+> **Kap po kap** is a full-stack web platform built to make blood requests and voluntary donations faster, clearer, and safer without scattering life critical appeals across chats and social feeds.
 
 ---
 
