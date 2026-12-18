@@ -5,16 +5,19 @@ const cors = require('cors');
 
 const app = express();
 
-app.use(cors({ origin: 'http://localhost:5173', credentials: true }));
+const clientOrigin = process.env.CLIENT_ORIGIN || 'http://localhost:5173';
+app.use(cors({ origin: clientOrigin, credentials: true }));
 app.use(express.json());
 
 app.use(session({
     secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
+    cookie: {
+        httpOnly: true,
+        sameSite: 'lax',
+    },
 }));
-
-
 
 const appealRoutes = require('./routes/appeals');
 app.use('/api', appealRoutes);
@@ -30,13 +33,6 @@ app.use('/api', donorRoutes);
 
 const driveRoutes = require('./routes/drives');
 app.use('/api', driveRoutes);
-
-
-
-
-
-
-
 
 app.use((req, res) => {
     res.status(404).json({ error: 'Not found.' });

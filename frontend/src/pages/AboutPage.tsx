@@ -11,9 +11,9 @@ function AboutPage() {
                 title: 'Kap po kap',
                 subtitle:
                     'Digitalna platforma za povezivanje hitnih apela za krv, organizovanih akcija darivanja i dobrovoljnih darivalaca u Bosni i Hercegovini.',
-                whoTitle: 'Ko stoji iza projekta',
+                whoTitle: 'Tim iza projekta',
                 whoText:
-                    'Kap po kap je razvijen kao samostalan full-stack projekat studenta softverskog inženjeringa, s ciljem da se napravi praktičan i pouzdan sistem koji rješava stvarnu potrebu u zajednici, a ne samo školski rad.',
+                    'Kap po kap je timski studentski full-stack projekat (2 člana) razvijen u okviru kursa: Harun Bajramović je radio razvoj i implementaciju aplikacije (frontend, backend i baza), dok je Semih Bergel radio prezentaciju i prateću dokumentaciju.',
                 ideaTitle: 'Kako je nastala ideja',
                 ideaText:
                     'Ideja je proizašla iz situacija u kojima hitni pozivi za darivanje krvi kruže kroz brojne poruke i objave na društvenim mrežama često bez jasne informacije da li je apel još aktivan, ko već može pomoći i kako na siguran način stupiti u kontakt.',
@@ -44,9 +44,9 @@ function AboutPage() {
                 title: 'Kap po kap',
                 subtitle:
                     'A web platform connecting urgent blood appeals, organized blood drives, and voluntary donors across Bosnia and Herzegovina.',
-                whoTitle: 'Who built it',
+                whoTitle: 'Team behind the project',
                 whoText:
-                    'Kap po kap started as a full-stack project by a software engineering student, focused on building a practical, dependable tool for real community needs rather than a throwaway exercise.',
+                    'Kap po kap is a two-member student full-stack team project: Harun Bajramović built the application (frontend, backend, and database), while Semih Bergel handled the presentation and supporting documentation.',
                 ideaTitle: 'How the idea started',
                 ideaText:
                     'The idea grew out of everyday situations where urgent blood requests get scattered across chats and social feeds often without clear status updates, eligibility clarity, or a straightforward way to coordinate.',

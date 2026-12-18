@@ -18,10 +18,6 @@ import CreateDrivePage from './pages/CreateDrivePage'
 import AboutPage from './pages/AboutPage'
 import ArticlePage from './pages/ArticlePage'
 
-
-
-
-
 function App() {
   return (
     <div className="flex min-h-screen flex-col bg-gray-100">
@@ -37,19 +33,15 @@ function App() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/articles/:slug" element={<ArticlePage />} />
 
-
-
-
           <Route path="/drives" element={<DrivesPage />} />
           <Route
             path="/drives/new"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute requireAdmin>
                 <CreateDrivePage />
               </ProtectedRoute>
             }
           />
-
 
           <Route
             path="/appeals-for-me"
